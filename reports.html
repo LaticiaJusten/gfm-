@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fuel Reports</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script defer src="reports.js"></script>
+  <style>
+    /* Printing Layout Overrides */
+    @media print {
+      body { background: white; color: black; }
+      .sidebar, .topbar, button, .no-print { display: none !important; }
+      .main-content { margin: 0; padding: 0; width: 100%; }
+      .card { background: white; border: 1px solid #ccc; box-shadow: none; color: black; }
+      table { color: black !important; }
+      th { background: #e2e8f0 !important; color: black !important; }
+      td { color: black !important; border-bottom: 1px solid #ccc !important; }
+    }
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      color: white;
+      font-size: 14px;
+      margin-top: 15px;
+    }
+    .report-table th {
+      background: #111827;
+      padding: 12px;
+      border-bottom: 2px solid rgba(255,255,255,0.1);
+      color: #00d4ff;
+    }
+    .report-table td {
+      padding: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .report-table tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.02);
+    }
+  </style>
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>⛽ GFM</h2>
+  <a href="index.html">Home</a>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="analytics.html">Analytics</a>
+  <a href="reports.html">Reports</a>
+  <a href="performance.html">Performance</a>
+</div>
+<div class="main-content">
+
+  <div class="topbar">
+    <div>
+      <h1>Audit & Compliance Reports</h1>
+      <p>Generate, Print, and Filter Daily Logistics Statements</p>
+    </div>
+    <div class="no-print">
+      <button onclick="window.print()" style="background: #10b981; margin-right: 5px;">🖨️ Print Report</button>
+    </div>
+  </div>
+
+  <div class="stats-grid no-print" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+    <div class="card" style="padding: 15px; display: flex; flex-direction: column; gap: 8px;">
+      <label style="font-size: 12px; color: #9ca3af;">Filter Status</label>
+      <select id="statusFilter" style="width: 100%; padding: 10px; background: #1e293b; color: white; border: none; border-radius: 8px;">
+        <option value="ALL">All Stations</option>
+        <option value="DRY">Dry Outages Only</option>
+        <option value="ISSUE">Machinery Issues Only</option>
+      </select>
+    </div>
+    
+    <div class="card" style="padding: 15px; display: flex; flex-direction: column; gap: 8px;">
+      <label style="font-size: 12px; color: #9ca3af;">Filter Group</label>
+      <select id="groupFilter" style="width: 100%; padding: 10px; background: #1e293b; color: white; border: none; border-radius: 8px;">
+        <option value="ALL">All Groups</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="dashboard-grid" style="grid-template-columns: 1fr;">
+    <div class="card">
+      <h2 id="reportTitle">📋 Global GFM Master Sheet</h2>
+      <p style="font-size: 13px; color: #9ca3af; margin: 0;" id="reportMeta"></p>
+      
+      <div style="overflow-x: auto;">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Management Group</th>
+              <th>Station Name</th>
+              <th>Petrol Level</th>
+              <th>Petrol Capacity</th>
+              <th>Diesel Level</th>
+              <th>Diesel Capacity</th>
+              <th>Status Msg</th>
+            </tr>
+          </thead>
+          <tbody id="reportTableBody">
+            </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Fuel Dashboard</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+
+<body>
+
+<div class="sidebar">
+  <h2>⛽ GFM</h2>
+  <a href="index.html">Home</a>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="analytics.html">Analytics</a>
+  <a href="reports.html">Reports</a>
+  <a href="performance.html">Performance</a>
+</div>
+
+<div class="main-content">
+
+  <div class="topbar">
+
+    <div>
+      <h1>Government Fuel Monitoring</h1>
+      <p>Live Fuel Monitoring Dashboard</p>
+    </div>
+
+    <div class="live-badge">
+      🔴 LIVE
+    </div>
+
+  </div>
+
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <h3>Total Stations</h3>
+      <h1 id="stationCount">0</h1>
+    </div>
+
+    <div class="stat-card">
+      <h3>Total Petrol</h3>
+      <h1 id="totalPetrol">0</h1>
+    </div>
+
+    <div class="stat-card">
+      <h3>Total Diesel</h3>
+      <h1 id="totalDiesel">0</h1>
+    </div>
+
+    <div class="stat-card">
+      <h3>Dry Stations</h3>
+      <h1 id="dryStations">0</h1>
+    </div>
+
+  </div>
+
+  <div class="dashboard-grid">
+
+    <div class="card">
+
+      <h2>🚨 Alerts</h2>
+
+      <div id="alerts"></div>
+
+    </div>
+
+    <div class="card">
+
+      <h2>🔍 Search Station</h2>
+
+      <input type="text" id="searchBox" placeholder="Search station">
+
+      <button id="searchBtn">Search</button>
+
+      <div id="searchResults"></div>
+
+    </div>
+
+    <div class="card">
+
+      <h2>⛽ Petrol Health</h2>
+
+      <canvas id="petrolGauge"></canvas>
+
+    </div>
+
+    <div class="card">
+
+      <h2>🛢 Diesel Health</h2>
+
+      <canvas id="dieselGauge"></canvas>
+
+    </div>
+
+    <div class="card full-width">
+
+      <h2>Fuel Levels By Station</h2>
+
+      <canvas id="fuelChart"></canvas>
+
+    </div>
+
+    <div class="card">
+
+      <h2>Machine Status</h2>
+
+      <canvas id="statusChart"></canvas>
+
+    </div>
+
+    <div class="card">
+
+      <h2>Fuel Trend</h2>
+
+      <canvas id="trendChart"></canvas>
+
+    </div>
+
+    <div class="card full-width">
+
+      <h2>Forecasts</h2>
+
+      <div id="forecastContainer"></div>
+
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

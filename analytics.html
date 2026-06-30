@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fuel Analytics</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script defer src="analytics.js"></script>
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>⛽ GFM</h2>
+  <a href="index.html">Home</a>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="analytics.html">Analytics</a>
+  <a href="reports.html">Reports</a>
+  <a href="performance.html">Performance</a>
+</div>
+<div class="main-content">
+
+  <div class="topbar">
+    <div>
+      <h1>Fuel Analytics & Deep-Dive</h1>
+      <p>Logistics Brand Share & Stock Allocation Ratios</p>
+    </div>
+    <div class="live-badge">
+      📊 ANALYTICS MODE
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h3>Petrol Storage Capacity</h3>
+      <h1 id="petrolCapSum">0 L</h1>
+    </div>
+    <div class="stat-card">
+      <h3>Diesel Storage Capacity</h3>
+      <h1 id="dieselCapSum">0 L</h1>
+    </div>
+    <div class="stat-card">
+      <h3>Avg Petrol Saturation</h3>
+      <h1 id="avgPetrolSat">0%</h1>
+    </div>
+    <div class="stat-card">
+      <h3>Avg Diesel Saturation</h3>
+      <h1 id="avgDieselSat">0%</h1>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+
+    <div class="card full-width">
+      <h2>🏭 Fuel Volume Breakdown by Supplier Company</h2>
+      <canvas id="brandShareChart"></canvas>
+    </div>
+
+    <div class="card">
+      <h2>📉 Petrol Total Volume vs Total Capacity</h2>
+      <canvas id="petrolVolVsCap"></canvas>
+    </div>
+
+    <div class="card">
+      <h2>📉 Diesel Total Volume vs Total Capacity</h2>
+      <canvas id="dieselVolVsCap"></canvas>
+    </div>
+
+    <div class="card full-width">
+      <h2>📋 Log Group Storage Utilization Summary</h2>
+      <div id="groupTableContainer" style="overflow-x: auto; margin-top: 15px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Group</th>
+              <th>Petrol Volume</th>
+              <th>Diesel Volume</th>
+              <th>Petrol Capacity</th>
+              <th>Diesel Capacity</th>
+            </tr>
+          </thead>
+          <tbody id="groupTableBody">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

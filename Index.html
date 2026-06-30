@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Government Fleet Management</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+  <div class="sidebar">
+    <h2>⛽ GFM</h2>
+    <a href="index.html" class="active">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="#">Analytics</a>
+    <a href="#">Reports</a>
+  </div>
+
+  <div class="main-content">
+    
+    <div class="topbar">
+      <div>
+        <h1>Government Fuel Monitoring</h1>
+        <p>Data Ingestion Portal</p>
+      </div>
+    </div>
+
+    <div style="padding: 30px; display: flex; justify-content: center; align-items: center; flex-grow: 1;">
+      <div class="card" style="width: 100%; max-width: 550px; text-align: center; padding: 40px 30px;">
+        
+        <div style="font-size: 50px; margin-bottom: 15px;">📊</div>
+        <h2>Upload Daily Fuel Dips</h2>
+        <p style="color: #9ca3af; font-size: 14px; margin-bottom: 25px;">
+          Select a valid GFM spreadsheet (.xlsx or .csv) to generate the live logistics monitoring dashboard views.
+        </p>
+
+        <div style="margin-bottom: 25px;">
+          <input type="file" id="fileInput" accept=".xlsx,.csv" style="width: 85%; box-sizing: border-box;">
+        </div>
+
+        <button id="uploadBtn" style="width: 85%; padding: 14px; font-size: 16px;">
+          ⚡ Load Dashboard
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    document.getElementById("uploadBtn").addEventListener("click", () => {
+      const fileInput = document.getElementById("fileInput");
+      const file = fileInput.files[0];
+
+      if (!file) {
+        alert("Please select a file first!");
+        return;
+      }
+
+      const reader = new FileReader();
+      
+      // Using readAsArrayBuffer + conversion or readAsBinaryString safely 
+      reader.onload = (e) => {
+        try {
+          const data = e.target.result;
+          
+          // Verify it can parse before saving to storage (fail-fast check)
+          const workbook = XLSX.read(data, { type: 'binary' });
+          
+          if (workbook.SheetNames.length === 0) {
+            throw new Error("Spreadsheet contains no sheets.");
+          }
+
+          // Save parsed binary payload to local browser cache
+          localStorage.setItem("uploadedData", data);
+          
+          // Redirect dashboard views smoothly
+          window.location.href = "dashboard.html";
+        } catch (error) {
+          alert("Error parsing file! Please verify this is a valid Excel spreadsheet.");
+          console.error(error);
+        }
+      };
+
+      reader.readAsBinaryString(file);
+    });
+  </script>
+
+</body>
+</html>
